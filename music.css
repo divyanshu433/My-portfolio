@@ -270,17 +270,19 @@ footer.wrap {
         transform: scale(1.44)
     }
 }
+
 @media(max-width:720px) {
     .hero .actions {
         width: 100%;
         justify-self: center;
     }
+
     .hero .actions :is(.row, .social) {
         justify-content: center;
         flex-wrap: wrap;
     }
+
     #music:has(#musicPanel[hidden]) {
         bottom: max(20px, env(safe-area-inset-bottom), var(--lift, 0px));
     }
 }
-

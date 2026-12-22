@@ -102,14 +102,13 @@
   function setOpen(open) {
     clearTimeout(closing)
     toggle.setAttribute('aria-expanded', String(open))
-    toggle.setAttribute('aria-label', open ? 'Close music corner and stop playback' : 'Open music corner')
+    toggle.setAttribute('aria-label', open ? 'Minimize music corner' : 'Open music corner')
     panel.inert = !open
     if (open) {
       panel.hidden = false
-      choose()
+      if (!slot.firstChild) choose()
       close.focus({ preventScroll: true })
     } else {
-      clearPlayer()
       toggle.focus({ preventScroll: true })
       closing = setTimeout(() => panel.hidden = true, matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 180)
     }
@@ -140,5 +139,6 @@
   window.addEventListener('resize', positionDock)
   positionDock()
 })()
+
 
 

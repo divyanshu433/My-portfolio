@@ -17,3 +17,4 @@ Open index.html or run `python -m http.server 8080 --bind 127.0.0.1` from the pr
 ## Hosting
 
 Publish the repository root as a static site. For GitHub Pages, select Settings > Pages > Deploy from a branch, then choose main and /(root). Keep the assets directory and the Mulish font license together.
+
