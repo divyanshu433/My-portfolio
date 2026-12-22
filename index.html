@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Divyanshu Gupta — Full-Stack Developer &amp; Visual Designer</title>
+  <meta name="description"
+    content="Explore Divyanshu Gupta’s development projects, design approach and technical skills. Get in touch about a project or opportunity.">
+  <meta property="og:title" content="Divyanshu Gupta | Developer &amp; Visual Designer">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="Selected projects, tools and the person behind the code.">
+  <meta property="og:image" content="assets/coder.webp">
+  <link rel="icon" href="assets/dg.svg">
+  <link rel="preload" href="assets/type.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try { document.documentElement.dataset.theme = localStorage.theme || '' } catch { }</script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="motion.css">
+  <script defer src="data.js"></script>
+  <script defer src="gallery.js"></script>
+  <script defer src="main.js"></script>
+  <script defer src="motion.js"></script>
+  <link rel="stylesheet" href="music.css">
+  <script defer src="tracks.js"></script>
+  <script defer src="music.js"></script>
+</head>
+
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div id="progress" aria-hidden="true"></div>
+    <div class="wrap bar">
+      <a class="logo" href="#top" aria-label="DG. Divyanshu Gupta home">DG<span>.</span></a>
+      <nav id="links" aria-label="Main"><a href="#top" aria-current="location">Home</a><a href="#about">About</a><a
+          href="#skills">Skills</a><a href="#projects">Projects</a><a href="#resume">Resume</a></nav>
+      <button id="theme" aria-label="Dark theme" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path class="moon" d="M21 14A9 9 0 0 1 10 3a9.1 9.1 0 1 0 11 11Z" />
+          <g class="sun">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2" />
+          </g>
+        </svg></button>
+      <a class="btn compact" href="#contact">Let’s Talk <b>↗</b></a>
+      <button id="menu" aria-controls="links" aria-expanded="false" aria-label="Menu">☰</button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap stage">
+        <div class="intro">
+          <div class="hello"><i aria-hidden="true">✳</i> HELLO, I’M</div>
+          <h1><span class="first">Divyanshu</span><br><span class="last">Gupta</span><em>.</em></h1>
+          <p class="role">Full-Stack Developer <strong>&amp;</strong> Visual Designer</p>
+          <p class="lead">I turn ideas into websites that work smoothly, look bold and feel human.</p>
+        </div>
+        <div class="art"><img src="assets/coder.webp" srcset="assets/coder-small.webp 560w, assets/coder.webp 1050w"
+            sizes="(max-width:720px) min(68vw,315px), min(41vw,607px)" fetchpriority="high"
+            alt="Illustrated coder in purple headphones working on a laptop"></div>
+        <div class="actions">
+          <div class="row"><a class="btn primary" href="#projects">View Projects <b>↓</b></a><a class="btn"
+              href="#contact">Contact Me <b>↗</b></a></div>
+          <div class="social"></div>
+        </div>
+      </div>
+    </section>
+    <div class="strip" aria-hidden="true">
+      <div>Full-Stack Development <i>✳</i> Visual Design <i>✳</i> Creative Coding <i>✳</i> UI/UX Design <i>✳</i></div>
+    </div>
+    <section class="wrap split block" id="about">
+      <h2>About me</h2>
+      <div>
+        <h3>I sketch before I code.</h3>
+        <p>I’m Divyanshu. When I’m working through a problem, I start with a question. What does the person on the other
+          side of the screen need to do next?</p>
+        <p>Sometimes the answer is a clearer button. Sometimes it’s a better way to move data. I like working on both
+          and learning by building small experiments along the way.</p>
+        <p>My academic background is at Inderprastha Engineering College (IPEC), affiliated with AKTU.</p>
+      </div>
+    </section>
+    <section class="wrap block" id="skills">
+      <h2>My toolkit</h2>
+      <div id="tools"></div>
+      <p id="skillNote" aria-live="polite">Select a skill to see how it fits into a project.</p>
+      <article class="dsa" aria-labelledby="dsa-title">
+        <div class="achievement">
+          <div class="platform"><svg width="26" height="28" viewBox="0 0 26 28" fill="none" stroke="currentColor"
+              stroke-width="3.5" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 2 5 15q-3 3 0 6l3 3q3 3 7 0l4-3M9 11q5-6 11 0M13 17h11" />
+            </svg>LeetCode</div>
+          <strong id="solved"></strong>Problems Solved
+        </div>
+        <div class="analysis">
+          <h3 id="dsa-title">Data Structures &amp; Algorithms</h3>
+          <p>My primary language for problem solving is <b id="language"></b>.</p>
+          <details>
+            <summary>How I approach a problem</summary>
+            <p>I start with a simple solution, then compare data structures and algorithms. How does runtime grow with
+              the input? How much extra memory would a faster solution need?</p>
+            <b>Algorithm analysis · Time complexity · Space complexity</b>
+          </details>
+        </div>
+      </article>
+    </section>
+    <section class="wrap block" id="projects">
+      <div class="projectHeading">
+        <h2>Selected projects</h2><button id="expandProjects" aria-controls="work">Expand all +</button>
+      </div>
+      <div id="work"></div>
+    </section>
+    <section class="wrap split block" id="resume">
+      <h2>Resume</h2>
+      <div>
+        <div id="history"></div>
+        <button class="btn" disabled id="cv">Download CV ↓</button> <small id="cvNote">CV unavailable</small>
+      </div>
+    </section>
+    <section id="contact">
+      <div class="wrap split block">
+        <div>
+          <h2>Let’s talk.</h2>
+          <p>Have a project in mind or a role to discuss?</p>
+          <a id="email" target="_self" href="mailto:work.divyanshugupta@gmail.com">work.divyanshugupta@gmail.com</a>
+          <button id="copy" aria-live="polite">Copy email</button>
+          <div class="social"></div>
+        </div>
+        <form><label>Your name<input required maxlength="80" autocomplete="name" pattern=".*\S.*"></label>
+          <label>Your email<input type="email" required maxlength="180" autocomplete="email"></label>
+          <label>Message<textarea rows="4" required maxlength="1200"></textarea></label>
+          <button class="btn primary" aria-haspopup="dialog">Open email draft <b>↗</b></button>
+          <p>Preview your draft here, then send it with Gmail or your email app.</p>
+        </form>
+        <dialog id="draft" aria-labelledby="draftTitle">
+          <h3 id="draftTitle">Your email draft</h3>
+          <p id="draftText"></p>
+          <p>Choose where to send it. Nothing has been sent yet.</p>
+          <div class="draftActions">
+            <a class="btn primary" id="gmail">Open Gmail</a>
+            <a class="btn" id="mailApp">Use email app</a>
+            <button id="copyDraft" type="button" aria-live="polite">Copy draft</button>
+            <button id="editDraft" type="button">Back to edit</button>
+          </div>
+        </dialog>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><span>© <span id="year"></span> Divyanshu Gupta</span><span>Built with code &amp;
+      curiosity.</span>
+    <div class="social"></div><a href="#top">Back to top ↑</a>
+  </footer>
+  <aside id="music" aria-label="Music corner">
+    <button id="musicToggle" aria-expanded="false" aria-controls="musicPanel" aria-label="Open music corner" title="Music corner">
+      <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+        <path d="M9 4 21 2v14a4 3 0 1 1-2-2.6V7L11 8.4V18a4 3 0 1 1-2-2.6Z"/>
+      </svg>
+    </button>
+    <section id="musicPanel" hidden aria-label="Spotify player">
+      <div class="musicRow">
+        <span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <b>Music corner</b>
+        <button id="musicClose" aria-label="Close music corner and stop playback">×</button>
+      </div>
+      <div id="musicFrame"></div>
+      <div id="musicStatus" role="status"></div>
+      <button id="musicNext">Next Random Song <span aria-hidden="true">⤨</span></button>
+      <div class="musicRow musicLinks">
+        <a id="musicTrack">Open track ↗</a>
+        <a href="https://open.spotify.com/playlist/5MaHfRV6DWt9B3zUoBicZm">Full playlist ↗</a>
+      </div>
+    </section>
+  </aside>
+  <div id="cursor"></div>
+</body>
+
+</html>
