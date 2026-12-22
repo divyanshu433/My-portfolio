@@ -130,8 +130,8 @@ if (portfolio.cv) {
 }
 $('#year').textContent = new Date().getFullYear()
 for (const group of all('.social')) {
-  group.innerHTML = `<a href="https://github.com/Divyanshu433"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.9 2.8 1.4 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.3-3.2-.2-.3-.6-1.5.1-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.3 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.7-2.8 5.7-5.5 6 .5.4.8 1.1.8 2.2v3.4c0 .3.2.7.8.6A12 12 0 0 0 12 0"/></svg>GitHub ↗</a>
-  <a href="https://linkedin.com/in/divyanshuuu"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="2" fill="currentColor"/><text x="2" y="16" font-family="Arial" font-size="17" font-weight="bold" fill="var(--paper)">in</text></svg>LinkedIn ↗</a>`
+  group.innerHTML = `<a href="https://github.com/Divyanshu433"><img class="logoBlack" src="assets/github-black.webp" alt="" width="21" height="21"><img class="logoWhite" src="assets/github-white.webp" alt="" width="21" height="21">GitHub ↗</a>
+  <a href="https://linkedin.com/in/divyanshuuu"><img class="logoBlack" src="assets/linkedin-black.jpg" alt="" width="20" height="20"><img class="logoWhite" src="assets/linkedin-white.webp" alt="" width="20" height="20">LinkedIn ↗</a>`
 }
 for (const link of all('.social a, .analysis a, .repo')) {
   link.target = '_blank'

@@ -606,8 +606,21 @@ small {
     color: var(--paper)
 }
 
-#contact .social svg text {
-    fill: var(--ink)
+.social .logoWhite,
+#contact .social .logoBlack,
+:root[data-theme=dark] .social .logoBlack,
+:root[data-theme=dark] #contact .social .logoWhite {
+    display: none
+}
+
+#contact .social .logoWhite,
+:root[data-theme=dark] .social .logoWhite,
+:root[data-theme=dark] #contact .social .logoBlack {
+    display: block
+}
+
+.social img[src$="linkedin-black.jpg"] {
+    border-radius: 19%
 }
 
 #contact .block {
