@@ -366,10 +366,12 @@ h2.block,
         grid-template-columns: 1fr auto 1fr;
         gap: 6px 8px;
         text-align: center;
-        font-size: 3.1vw
+        font-size: clamp(11px, 3.45vw, 20px);
+        line-height: 1.35;
+        padding: 14px 2vw
     }
 
-    .strip i:nth-child(4n) {
+    .strip i:nth-of-type(even) {
         display: none
     }
 }

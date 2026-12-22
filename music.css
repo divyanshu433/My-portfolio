@@ -182,23 +182,6 @@ footer.wrap {
     }
 }
 
-@media(max-width:370px) {
-    .actions {
-        width: 100%;
-        padding-right: 82px
-    }
-
-    .actions .row {
-        flex-direction: column;
-        align-items: stretch
-    }
-
-    .actions .social {
-        flex-wrap: wrap;
-        gap: 10px
-    }
-}
-
 @media(prefers-reduced-motion:no-preference) {
 
     #musicPanel:not([inert]),
@@ -287,3 +270,17 @@ footer.wrap {
         transform: scale(1.44)
     }
 }
+@media(max-width:720px) {
+    .hero .actions {
+        width: 100%;
+        justify-self: center;
+    }
+    .hero .actions :is(.row, .social) {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    #music:has(#musicPanel[hidden]) {
+        bottom: max(20px, env(safe-area-inset-bottom), var(--lift, 0px));
+    }
+}
+

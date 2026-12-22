@@ -123,4 +123,22 @@
   window.addEventListener('online', () => {
     if (toggle.getAttribute('aria-expanded') === 'true' && !slot.firstChild) choose()
   })
+  // Keep the floating control clear of the centered hero links on phones.
+  const dock = document.getElementById('music')
+  const actions = document.querySelector('.hero .actions')
+  const mobile = matchMedia('(max-width:720px)')
+  function positionDock() {
+    if (!mobile.matches) return
+    const box = actions.getBoundingClientRect()
+    const overlap = box.bottom > innerHeight - 100 && box.top < innerHeight - 8
+    dock.style.setProperty('--lift', overlap ? (innerHeight - box.top + 16) + 'px' : '0px')
+  }
+  actions.addEventListener('animationend', positionDock)
+  document.fonts.ready.then(positionDock)
+  new ResizeObserver(positionDock).observe(actions)
+  window.addEventListener('scroll', positionDock, { passive: true })
+  window.addEventListener('resize', positionDock)
+  positionDock()
 })()
+
+
