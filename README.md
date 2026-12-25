@@ -1,20 +1,60 @@
-# Divyanshu Gupta | Portfolio
+# Divyanshu Gupta | Full-Stack Developer & Visual Designer
 
-A personal portfolio for full-stack development and visual design. Built with HTML, CSS and vanilla JavaScript. No build step or npm installation is required.
+[Visit my portfolio](https://portfolio.divyanshuu.workers.dev/) · [LinkedIn](https://linkedin.com/in/divyanshuuu) · [LeetCode](https://leetcode.com/u/divyanshulogn/)
 
-## Local preview
+![Divyanshu Gupta's portfolio banner](assets/social-preview.png)
 
-Open index.html or run `python -m http.server 8080 --bind 127.0.0.1` from the project folder and visit http://127.0.0.1:8080/.
+I'm a Computer Science student based in Delhi, graduating in 2028. I built this portfolio with HTML, CSS and vanilla JavaScript to share my web projects, design interests and problem-solving practice.
 
-## Content
+## Projects
 
-- Edit data.js for projects, skills, education, LeetCode and the optional CV path.
-- Store screenshots in assets and list their paths and captions in each project gallery.
-- Update personal details and contact links in index.html and main.js.
-- Edit tracks.js to change the Spotify selection. The official Spotify embed loads when the music panel opens. Playback availability depends on Spotify.
-- The contact form prepares an email draft for the visitor to send.
+Select a project name to browse its source code.
 
-## Hosting
+| Project | Built with | Demo |
+| --- | --- | --- |
+| [Capacity Connect](https://github.com/divyanshu433/Capacity_Connect) | Node.js, Express.js, EJS, MySQL2, Bootstrap 5.3, bcryptjs | Source only |
+| [Simon Game](https://github.com/divyanshu433/Simon--Game) | HTML, CSS, JavaScript | [Live demo](https://simon-game.divyanshuu.workers.dev/) |
+| [Netflix Clone](https://github.com/divyanshu433/Netflix_Clone) | HTML, CSS | [Live demo](https://netflix-clone.divyanshuu.workers.dev/) |
+| [Random Colour Generator](https://github.com/divyanshu433/Random_color_generator) | HTML, CSS, JavaScript | [Live demo](https://random-color-generator.divyanshuu.workers.dev/) |
+| [Spotify Clone](https://github.com/divyanshu433/Spotify_clone) | HTML, CSS | [Live demo](https://spotify-clone.divyanshuu.workers.dev/) |
 
-Publish the repository root as a static site. For GitHub Pages, select Settings > Pages > Deploy from a branch, then choose main and /(root). Keep the assets directory and the Mulish font license together.
+## Explore the site
+
+- Browse projects with the project index, expand their details or open a screenshot gallery.
+- Select a skill to see how I use it. My LeetCode section highlights 400+ problems solved using Java as my primary language.
+- Try clicking **football** in About Me to play keep-ups.
+- Prepare an email draft locally, then open Gmail, use a mail app or copy the draft. The site has no contact backend.
+
+## Run locally
+
+No package installation or build step is required. With Git and Python 3 installed, run the following commands.
+
+~~~sh
+git clone https://github.com/divyanshu433/My-portfolio.git
+cd My-portfolio
+python -m http.server 8080 --bind 127.0.0.1
+~~~
+
+Open [localhost on port 8080](http://127.0.0.1:8080/). On Windows, use `py` if the Python launcher is installed instead of `python`.
+
+## Update the portfolio
+
+| File | What to edit |
+| --- | --- |
+| `index.html` | Introduction, About Me, email address and social preview metadata |
+| `data.js` | Projects, skills, availability, manual LeetCode count and optional CV |
+| `main.js` | Social links, project navigation and email draft behavior |
+| `gallery.js` | Screenshot viewer and controls |
+| `motion.js` and `extras.js` | Motion, greetings and football interaction |
+| `style.css`, `motion.css` and `extras.css` | Layout, colors and effects |
+
+### Add a project
+
+1. Save screenshots under `assets/` in a folder named for the project. Check for private information before publishing.
+2. Copy an existing entry in `portfolio.projects` in `data.js`. Update its title, description, stack, repository and demo URL. Leave `demo` empty for an undeployed project.
+3. Replace the gallery entries with the new image paths and captions. The first screenshot becomes the cover. Array order controls the project order.
+
+### Enable the resume
+
+The resume controls stay hidden while `cv` is empty. To enable them, add a public PDF at `assets/resume.pdf` and set `cv: 'assets/resume.pdf'` in `data.js`.
 

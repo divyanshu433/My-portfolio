@@ -6,17 +6,9 @@
 }
 
 :root {
-    --paper: #faf8ef;
-    --ink: #131313;
-    --accent: #7340ed;
     --lime: #baff37;
-    --line: #18181810;
-    --shade: #caa9ff;
     scroll-behavior: smooth;
-    scroll-padding-top: 90px
-}
-
-:root[data-theme=dark] {
+    scroll-padding-top: 90px;
     --paper: #141419;
     --ink: #faf8ef;
     --accent: #ff72cd;
@@ -91,8 +83,7 @@ nav,
 .social,
 footer,
 .hello,
-.btn,
-#theme {
+.btn {
     display: flex;
     align-items: center
 }
@@ -140,33 +131,7 @@ nav :is(:hover, [aria-current]):after {
     transform: scaleX(1) rotate(-3deg)
 }
 
-#menu,
-.sun,
-[data-theme=dark] .moon {
-    display: none
-}
-
-[data-theme=dark] .sun {
-    display: block
-}
-
-#theme {
-    border: 2px solid;
-    border-radius: 50%;
-    width: 43px;
-    height: 43px;
-    justify-content: center
-}
-
-#theme:hover {
-    transform: rotate(35deg);
-    background: var(--shade);
-    color: black
-}
-
-#theme[aria-pressed=true] {
-    transform: rotate(180deg)
-}
+#menu { display: none }
 
 .btn {
     display: inline-flex;
@@ -303,6 +268,7 @@ h1 span:after {
 }
 
 .row {
+    flex-wrap: wrap;
     gap: 20px
 }
 
@@ -371,7 +337,11 @@ h2.block,
         padding: 14px 2vw
     }
 
-    .strip i:nth-of-type(even) {
+    .strip span:first-child {
+        grid-column: 1 / -1
+    }
+
+    .strip i:first-of-type {
         display: none
     }
 }
@@ -588,7 +558,7 @@ details a {
 #history {
     border-left: 4px solid var(--accent);
     padding-left: 20px;
-    margin-bottom: 30px
+    margin-top: 28px
 }
 
 :disabled {
@@ -779,10 +749,7 @@ footer .social {
         padding: 8px 12px
     }
 
-    #theme {
-        width: 39px;
-        height: 39px
-    }
+
 }
 
 @media(max-width:720px) {
@@ -1043,3 +1010,168 @@ html:has(.viewer[open]) {
         transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))
     }
 }
+#work summary { font-size:clamp(22px,2.15vw,34px) }
+.liveBadge {
+    display:inline-block;
+    vertical-align:middle;
+    background:#b6f7c4;
+    color:#09532d;
+    font:850 13px/1.4 Mulish,sans-serif;
+    letter-spacing:0;
+    padding:3px 9px;
+    margin-left:10px;
+    border:1px solid;
+    border-radius:20px
+}
+.projectLinks { display:flex; flex-wrap:wrap; gap:14px; margin-top:20px }
+.projectLinks .btn { font-size:15px; padding:11px 14px; min-height:44px }
+#work .slideControls { min-height:64px }
+/* A single track with one snap point per project. */
+#work {
+    --visible: 3;
+    --space: 3vw;
+    display: grid;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% + var(--space)) / var(--visible) - var(--space));
+    gap: var(--space);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    padding: 12px;
+    margin: 30px -12px -12px;
+    scroll-padding-inline: 12px;
+    scroll-behavior: smooth;
+}
+#work::-webkit-scrollbar { display: none }
+#work > div { min-width: 0; scroll-snap-align: start }
+#projectPager:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 26px;
+}
+#projectPager:not([hidden]) + #work { margin-top: 8px }
+#projectRange { font-size: 15px; font-weight: 850; font-variant-numeric: tabular-nums }
+#projectPager button {
+    color: #111;
+    background: var(--lime);
+    border: 2px solid var(--ink);
+    width: 52px;
+    height: 44px;
+    font-size: 24px;
+    line-height: 1;
+    box-shadow: 3px 3px var(--ink);
+}
+#projectPager button:disabled { color: var(--ink); background: transparent; opacity: .48; box-shadow: none }
+#projectPager button:enabled:hover { background: var(--shade); transform: translateY(-2px) }
+#work.scrollable .cover { touch-action: auto }
+@media(max-width:1119px) {
+    #work { --visible: 2; --space: 5vw }
+}
+@media(max-width:720px) {
+    #work { --visible: 1; --space: 28px }
+    #projectPager { justify-content: space-between }
+}
+@media(prefers-reduced-motion:reduce) {
+    #work { scroll-behavior: auto }
+}
+
+/* Project navigation */
+#work > div { outline: 2px solid transparent; outline-offset: 7px }
+#projectPager #browseProjects {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    gap: 10px;
+    padding: 0 16px;
+    font-size: 16px;
+    background: var(--shade);
+}
+#projectPager #browseProjects:hover { background: var(--lime) }
+#projectMeter { flex: 1; height: 6px; background: var(--line); overflow: hidden }
+#projectMeter::after {
+    content: '';
+    display: block;
+    height: 100%;
+    width: var(--portion);
+    background: var(--accent);
+    transform: translateX(var(--offset));
+    transition: transform .28s var(--ease);
+}
+#projectRange { white-space: nowrap; font-family: monospace }
+#projectIndex {
+    width: min(640px, 93vw);
+    max-height: 85dvh;
+    padding: 0;
+    color: var(--ink);
+    background: var(--paper);
+    border: 2px solid;
+    box-shadow: 6px 6px var(--accent);
+    overscroll-behavior: contain;
+    scroll-padding-top: 80px;
+}
+#projectIndex::backdrop { background: #090811b8 }
+html:has(#projectIndex[open]) { overflow: hidden }
+.indexHeader {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    background: var(--lime);
+    color: #111;
+    border-bottom: 2px solid;
+}
+.indexHeader button { font-size: 30px; line-height: 1; width: 44px; height: 44px; border: 2px solid }
+.indexHeader button:hover { background: white }
+#indexList button {
+    width: 100%;
+    display: grid;
+    grid-template-columns: auto 22% 1fr auto;
+    gap: 16px;
+    align-items: center;
+    text-align: left;
+    padding: 16px 20px;
+    line-height: 1.3;
+}
+#indexList button + button { border-top: 1px solid var(--ink) }
+#indexList img { width: 100%; aspect-ratio: 2; object-fit: cover; border: 1px solid }
+.indexNumber { font: bold 14px monospace }
+.indexStack { display: block; font-size: 13px; font-weight: 600; margin-top: 4px }
+#indexList .chosen { background: var(--line) }
+#indexList button:is(:hover,:focus-visible) { background: var(--shade); color: #111; outline-offset: -4px }
+@media(max-width:600px) {
+    #projectPager:not([hidden]) { gap: 9px; flex-wrap: wrap }
+    #projectPager #browseProjects { font-size: 14px; padding: 0 9px; gap: 6px }
+    #projectPager button { width: 44px }
+    #projectMeter { order: 1; flex-basis: 100%; height: 4px; margin-top: 8px }
+    #projectRange { margin-left: auto; font-size: 13px }
+    #indexList button { padding: 15px 10px; gap: 9px; font-size: 15px }
+    .indexStack { font-size: 12px }
+    .indexHeader { padding: 10px 12px }
+}
+@media(prefers-reduced-motion:no-preference) {
+    #projectIndex[open] { animation: rise .25s var(--ease) }
+}
+
+.profile-facts {
+    margin: 28px 0 0;
+    font-size: clamp(15px, 1.2vw, 18px);
+    line-height: 1.4;
+}
+.profile-facts > div {
+    display: grid;
+    grid-template-columns: 40% 1fr;
+    gap: 12px;
+    padding: 10px 0;
+    border-top: 1px solid #ffffff29;
+    transition: border-color .2s;
+}
+.profile-facts > div:hover { border-color: var(--accent) }
+.profile-facts dt { color: var(--accent); font-weight: 700 }
+.profile-facts dd { margin: 0; font-weight: 800 }

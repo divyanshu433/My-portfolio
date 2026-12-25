@@ -5,7 +5,7 @@
   const lite = navigator.connection?.saveData || navigator.deviceMemory <= 2 || navigator.hardwareConcurrency <= 2
   root.classList.toggle('lite', !!lite)
   const hero = $('.hero'), art = $('.art'), cursor = $('#cursor'), progress = $('#progress')
-  const links = [...nav.children], sections = links.map(a => $(a.hash))
+  const links = [...nav.querySelectorAll('a[href^="#"]')], sections = links.map(a => $(a.hash))
   const contact = $('#contact')
   const decorate = (parent, name) => {
     const el = append(parent, 'span', '')

@@ -57,7 +57,7 @@ function createGallery(container, project) {
       start = e.touches.length === 1 ? e.touches[0] : null
     }
     surface.ontouchend = e => {
-      if (!start) return
+      if (!start || (surface === cover && container.parentElement.classList.contains('scrollable'))) return
       const dx = e.changedTouches[0].clientX - start.clientX
       const dy = e.changedTouches[0].clientY - start.clientY
       if (Math.abs(dx) > Math.max(45, Math.abs(dy) * 1.5)) {
