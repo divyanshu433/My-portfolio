@@ -61,7 +61,7 @@ const portfolio = {
     // Education: 'Inderprastha Engineering College (IPEC) · AKTU',
     Experience: '', Activities: '', Achievements: '', Certifications: '', Extracurriculars: ''
   },
-  cv: ''
+  cv: 'assets/resume.pdf'
 }
 const skillNotes = {
   HTML: 'Give a page meaningful headings, landmarks and form labels.',
