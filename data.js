@@ -23,7 +23,7 @@ const portfolio = {
       description: 'NumPop is a creative calculator with animated interactions, customizable themes, and hidden Easter eggs, built using HTML, CSS, and JavaScript.',
       stack: ['HTML', 'CSS', 'JavaScript'],
       repo: 'https://github.com/divyanshu433/NumPop-more-than-a-Calculator', demo: 'https://numpop.divyanshuu.workers.dev/',
-      gallery: ['Start Screen', 'Easter eggs', 'Shortcuts', 'Football easter egg'].map((caption, i) => ({ src: 'assets/numPop/' + (i + 1) + '.png', caption }))
+      gallery: ['Start Screen', 'Easter eggs', 'Shortcuts', 'Football easter egg'].map((caption, i) => ({ src: 'assets/numPop/' + (i + 1) + '.webp', caption }))
     },
     {
       title: 'Simon Game',
