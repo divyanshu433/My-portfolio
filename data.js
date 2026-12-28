@@ -2,7 +2,7 @@ const portfolio = {
   availability: 'both', // ask, internships, freelance, both, closed or hidden
   leetcode: { solved: '400+', language: 'Java', url: 'https://leetcode.com/u/divyanshulogn/' },
   skills: {
-    Development: ['HTML', 'CSS', 'JavaScript', 'Bootstrap', 'Node.js', 'Express.js', 'EJS', 'REST APIs', 'MySQL', 'Git', 'GitHub'],
+    Development: ['HTML', 'CSS', 'JavaScript', 'Bootstrap', 'Node.js', 'Express.js', 'EJS', 'REST APIs', 'MySQL', 'Git', 'GitHub', 'MongoDB'],
     Creative: ['Graphic Design', 'UI/UX Design', 'Figma', 'Canva']
   },
   projects: [
@@ -17,6 +17,13 @@ const portfolio = {
         'Trainer · Create a course', 'Trainer · Manage learning materials',
         'Student · Course catalog', 'Student · Enrolled courses', 'Student · Study room'
       ].map((caption, i) => ({ src: 'assets/capacity/' + (i + 1) + '.webp', caption }))
+    },
+    {
+      title: 'NumPop',
+      description: 'NumPop is a creative calculator with animated interactions, customizable themes, and hidden Easter eggs, built using HTML, CSS, and JavaScript.',
+      stack: ['HTML', 'CSS', 'JavaScript'],
+      repo: 'https://github.com/divyanshu433/NumPop-more-than-a-Calculator', demo: 'https://numpop.divyanshuu.workers.dev/',
+      gallery: ['Start Screen', 'Easter eggs', 'Shortcuts', 'Football easter egg'].map((caption, i) => ({ src: 'assets/numPop/' + (i + 1) + '.png', caption }))
     },
     {
       title: 'Simon Game',
@@ -78,5 +85,6 @@ const skillNotes = {
   'Graphic Design': 'Use contrast, type and composition to guide the eye.',
   'UI/UX Design': 'Map the steps from a visitor’s first click to a completed task.',
   Figma: 'Prototype screen flows and refine reusable interface components.',
-  Canva: 'Prepare visual assets for different formats and channels.'
+  Canva: 'Prepare visual assets for different formats and channels.',
+  MongoDB: 'Store and manage data using NoSQL databases.'
 }
